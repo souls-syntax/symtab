@@ -38,8 +38,8 @@ def build():
     env = Environment(loader=FileSystemLoader(os.path.join(BASE_DIR,'templates')))
     template = env.get_template('base.html.jinja')
     html = template.render(members=members)
-
-    with open('index.html', 'w') as f:
+    os.makedirs('dist', exist_ok=True)
+    with open('dist/index.html', 'w') as f:
         f.write(html)
 
 if __name__ == '__main__':
