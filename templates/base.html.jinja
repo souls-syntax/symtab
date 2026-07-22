@@ -1,0 +1,20 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>symtab webring</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- <link rel="apple-touch-icon" href="/apple-touch-icon.png"> -->
+        <!-- Place favicon.ico in the root directory -->
+    </head>
+    <body>
+        {% for member in members %}
+        <div class="card">
+            <img src="{{ member.avatar_url }}" alt="{{ member.name }}">
+            <a href="{{ member.url }}">{{ member.name }}</a>
+            <a href="https://github.com/{{ member.gh }}">@{{ member.gh }}</a>
+        {% endfor %}
+    </body>
+</html>
